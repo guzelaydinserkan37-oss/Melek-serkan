@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Serkan ❤️ Melek</title>
+
+<style>
+body{
+    margin:0;
+    overflow:hidden;
+    font-family:Arial,sans-serif;
+    background:linear-gradient(135deg,#ff758c,#ff7eb3);
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.card{
+    background:white;
+    padding:30px;
+    border-radius:25px;
+    width:350px;
+    text-align:center;
+    box-shadow:0 0 25px rgba(0,0,0,.2);
+    z-index:2;
+}
+
+h1{
+    color:#ff4d6d;
+}
+
+p{
+    color:#444;
+    line-height:1.5;
+}
+
+button{
+    padding:12px 25px;
+    border:none;
+    border-radius:30px;
+    color:white;
+    cursor:pointer;
+    margin:10px;
+    font-size:16px;
+}
+
+#yes{
+    background:#ff4d6d;
+}
+
+#no{
+    background:#4da6ff;
+    position:absolute;
+}
+
+.heart{
+    position:absolute;
+    color:white;
+    font-size:25px;
+    animation:fall 8s linear infinite;
+}
+
+@keyframes fall{
+    from{
+        transform:translateY(-100px);
+    }
+    to{
+        transform:translateY(110vh);
+    }
+}
+
+.music-control{
+    position:fixed;
+    top:20px;
+    right:20px;
+    z-index:10;
+}
+
+.music-control button{
+    background:rgba(255,255,255,0.9);
+    color:#ff4d6d;
+    padding:10px 15px;
+    border-radius:50%;
+    width:45px;
+    height:45px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:20px;
+    margin:0;
+    box-shadow:0 0 10px rgba(0,0,0,0.2);
+}
+
+.music-control button:hover{
+    background:white;
+}
+</style>
+</head>
+
+<body>
+
+<audio id="audio" loop>
+    <source src="ey-ask-olsun.mp3" type="audio/mpeg">
+</audio>
+
+<div class="music-control">
+    <button id="musicBtn" title="Müziği Aç/Kapat">🔊</button>
+</div>
+
+<div class="card">
+<h1>💖 Serkan ❤️ Melek 💖</h1>
+
+<p>
+Meleğim, seni kırdığım için gerçekten özür dilerim.
+Belki hatalar yaptım, belki seni üzdüm.
+Bunun için içtenlikle üzgünüm.
+Sen benim için çok değerlisin ve seni kaybetmek istemiyorum. ❤️
+</p>
+
+<button id="yes">Affettim ❤️</button>
+<button id="no">Hayır 😅</button>
+
+<p>🎵 Sezen Aksu - Ey Aşk Olsun 🎵</p>
+</div>
+
+<script>
+const noBtn = document.getElementById("no");
+const audio = document.getElementById("audio");
+const musicBtn = document.getElementById("musicBtn");
+let isPlaying = true;
+
+// Müzik otomatik başlat
+window.addEventListener("load", () => {
+    audio.play().catch(() => {
+        // Tarayıcı tarafından engellenmişse, kullanıcı tıklamasına bekle
+        isPlaying = false;
+        musicBtn.textContent = "🔇";
+    });
+});
+
+// Müzik Aç/Kapat
+musicBtn.addEventListener("click", () => {
+    if (isPlaying) {
+        audio.pause();
+        musicBtn.textContent = "🔇";
+        isPlaying = false;
+    } else {
+        audio.play();
+        musicBtn.textContent = "🔊";
+        isPlaying = true;
+    }
+});
+
+noBtn.addEventListener("mouseover", () => {
+    noBtn.style.left = Math.random() * (window.innerWidth - 120) + "px";
+    noBtn.style.top = Math.random() * (window.innerHeight - 60) + "px";
+});
+
+document.getElementById("yes").onclick = () =>{
+    alert(
+"Meleğim ❤️ Çok teşekkür ederim. Seni çok seviyorum. Bana bir şans verdiğin için çok mutluyum. Bundan sonra seni üzmemek için elimden geleni yapacağım. 💖🥹"
+    );
+};
+
+function createHeart(){
+    const heart=document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML="💖";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.fontSize=(20+Math.random()*25)+"px";
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{
+        heart.remove();
+    },8000);
+}
+
+setInterval(createHeart,300);
+</script>
+
+</body>
+</html>
